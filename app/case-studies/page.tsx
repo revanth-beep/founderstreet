@@ -1,11 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Case Studies | FounderStreet",
-  description: "Real results for Indian startups. See how FounderStreet helped founders launch, scale, and raise funding.",
-};
+export const metadata: Metadata = pageMeta(
+  "/case-studies",
+  "Case Studies",
+  "Real results for Indian startups. See how FounderStreet helped founders launch, scale and raise funding."
+);
 
 const caseStudies = [
   {

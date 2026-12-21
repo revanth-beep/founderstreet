@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -8,10 +9,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
-  return {
-    title: site.teamPage.metadata.title,
-    description: site.teamPage.metadata.description,
-  };
+  return pageMeta("/team", site.teamPage.metadata.title, site.teamPage.metadata.description);
 }
 
 export default async function TeamPage() {

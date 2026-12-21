@@ -1,3 +1,5 @@
+import { FaqSchema } from "@/components/seo/JsonLd";
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FlaskConical, ArrowRight, CheckCircle2, BarChart3, Target, TrendingUp } from "lucide-react";
@@ -13,7 +15,7 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   const m = site.servicePages.validation.meta;
-  return { title: m.title, description: m.description };
+  return pageMeta("/services/validation", m.title, m.description);
 }
 
 const DELIVERABLE_ICON_MAP: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
@@ -206,6 +208,7 @@ export default async function ValidationPage() {
               Common Questions
             </h2>
           </div>
+          <FaqSchema items={faq} />
           <Accordion items={faq} />
         </div>
       </section>

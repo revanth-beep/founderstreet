@@ -1,12 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Terms of Service | FounderStreet",
-  description: "FounderStreet's terms of service.",
-};
+export const metadata: Metadata = pageMeta(
+  "/terms",
+  "Terms of Service",
+  "The terms that apply when you use the FounderStreet website and services."
+);
 
 function renderBody(text: string) {
   // Force the contact email to the current address regardless of stored content.

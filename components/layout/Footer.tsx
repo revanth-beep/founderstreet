@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import type { SiteContent } from "@/lib/site-content-defaults";
@@ -57,8 +58,7 @@ export default function Footer({ cms, logoUrl }: { cms: SiteContent["footer"]; l
           {/* Brand */}
           <div>
             <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", marginBottom: "0.5rem" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image width={148} height={148}
                 src={logoUrl || cms.logoUrl || "/logos/logo-icon-color.png"}
                 alt="FounderStreet"
                 style={{ height: "44px", width: "auto", flexShrink: 0 }}

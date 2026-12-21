@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqSchema } from "@/components/seo/JsonLd";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/lib/site-content-defaults";
@@ -10,6 +11,8 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
   if (!items || items.length === 0) return null;
 
   return (
+    <>
+    <FaqSchema items={items.map((f) => ({ question: f.q, answer: f.a }))} />
     <div>
       <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#A0A0A0", marginBottom: "0.875rem" }}>Common Questions</p>
       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -40,5 +43,6 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         ))}
       </div>
     </div>
+    </>
   );
 }

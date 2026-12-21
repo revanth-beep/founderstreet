@@ -1,43 +1,36 @@
 import type { Metadata } from "next";
+import "./fonts.css";
 import "./globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getSiteContent } from "@/lib/site-content";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const revalidate = 60;
 
-/** Valid absolute URL for metadataBase / OG resolution. Accepts host:port without scheme. */
-function metadataBaseUrl(): URL {
-  const fallback = "https://founderstreet.in";
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return new URL(fallback);
-  try {
-    if (/^https?:\/\//i.test(raw)) return new URL(raw);
-    if (/^localhost\b/i.test(raw) || /^127\.\d+\.\d+\.\d+\b/.test(raw)) {
-      return new URL(`http://${raw}`);
-    }
-    return new URL(`https://${raw}`);
-  } catch {
-    return new URL(fallback);
-  }
-}
-
-const metadataBase = metadataBaseUrl();
-const siteUrlCanonical = metadataBase.toString().replace(/\/$/, "");
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-touch-icon.png`,
+  sameAs: ["https://www.instagram.com/founderstreet.in/"],
+  parentOrganization: { "@type": "Organization", name: "Northville Consulting Group" },
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   const customFavicon = site.favicon?.trim() || "";
 
   return {
-    metadataBase,
+    metadataBase: new URL(SITE_URL),
     title: {
       default: "FounderStreet: One Stop for Startup Founders",
       template: "%s | FounderStreet",
     },
     description:
-      "From Day Zero to Series A, we provide elite expertise in Compliance, Accounting, Marketing, Strategy, and Investor funding support to help founders launch and scale.",
+      "Compliance, accounting, marketing, strategy and fundraising support for Indian startups, from Day Zero to Series A.",
     keywords: [
       "startup consulting India",
       "company incorporation India",
@@ -49,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_IN",
-      url: siteUrlCanonical,
+      url: SITE_URL,
       siteName: "FounderStreet",
       title: "FounderStreet: One Stop for Startup Founders",
       description:
@@ -62,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: "One stop for startup founders. Compliance, Accounting, Marketing, Strategy, and Investor funding.",
     },
     robots: { index: true, follow: true },
-    icons: { icon: customFavicon || "/favicon.ico" },
+    icons: { icon: customFavicon || "/favicon.ico", apple: "/apple-touch-icon.png" },
   };
 }
 
@@ -73,21 +66,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- global brand fonts */}
-        <link
-          rel="preload"
-          as="style"
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@400;500;600;700&display=fallback"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@400;500;600;700&display=fallback"
-          rel="stylesheet"
-        />
-      </head>
       <body style={{ fontFamily: "'Inter', system-ui, sans-serif", background: "#FAFAFA", color: "#3d4246" }}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <SiteChrome>{children}</SiteChrome>
         <Analytics />
         <SpeedInsights />

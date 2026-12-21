@@ -1,14 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
 import ServiceHero from "@/components/ui/ServiceHero";
 import ServicePageEyebrow from "@/components/services/ServicePageEyebrow";
 import HireTalentForm from "@/components/sections/HireTalentForm";
 
-export const metadata: Metadata = {
-  title: "Hire Talent | FounderStreet",
-  description:
-    "FounderStreet gives your startup direct access to a curated database of students and young professionals from IIMs and India's top colleges, matched to your open roles by function, specialization, and intent.",
-};
+export const metadata: Metadata = pageMeta(
+  "/services/hire-talent",
+  "Hire Talent",
+  "Hire students and young professionals from IIMs and top Indian colleges, matched to your open roles."
+);
 
 const h2 = {
   fontFamily: "'Playfair Display', Georgia, serif" as const,

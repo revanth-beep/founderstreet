@@ -1,3 +1,5 @@
+import { BreadcrumbSchema } from "@/components/seo/JsonLd";
+import { pageMeta, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -14,15 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
-  return {
-    title: post.title,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: post.coverImage ? [post.coverImage] : [],
-    },
-  };
+  return pageMeta(`/resources/${post.slug}`, post.title, post.excerpt, post.coverImage || undefined);
 }
 
 export async function generateStaticParams() {
@@ -40,6 +34,24 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <article style={{ paddingTop: "6rem" }}>
+      <BreadcrumbSchema trail={[{ name: "Resources", path: "/resources" }, { name: post.title, path: `/resources/${post.slug}` }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.excerpt,
+            image: post.coverImage || undefined,
+            datePublished: post.publishedAt,
+            dateModified: post.updatedAt,
+            author: { "@type": "Organization", name: post.author },
+            publisher: { "@type": "Organization", name: "FounderStreet" },
+            mainEntityOfPage: `${SITE_URL}/resources/${post.slug}`,
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
 
       {/* Hero */}
       <div style={{ background: "linear-gradient(160deg, #3d4246 0%, #4A5056 45%, #3d5240 100%)", paddingBottom: 0, position: "relative", overflow: "hidden" }}>

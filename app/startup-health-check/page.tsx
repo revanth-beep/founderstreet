@@ -1,11 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import StartupQuiz from "@/components/sections/StartupQuiz";
 import { CheckCircle2, ClipboardList, Mail, TrendingUp } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Test Your Idea: Free SWOT Report | FounderStreet",
-  description: "Answer 6 questions about your startup. Get a free personalised SWOT analysis and market sizing report sent to your inbox instantly.",
-};
+export const metadata: Metadata = pageMeta(
+  "/startup-health-check",
+  "Test Your Idea: Free SWOT Report",
+  "Answer 6 questions about your startup and get a free personalised SWOT analysis and market sizing report by email."
+);
 
 const what = [
   {

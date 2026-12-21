@@ -16,8 +16,6 @@ export default function HeroSection({ hero }: { hero: HeroCms }) {
       const tl = gsap.timeline({ delay: 0.1 });
       tl.fromTo(el.querySelector(".hero-eyebrow"),
         { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" })
-        .fromTo(el.querySelector(".hero-h1"),
-          { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, "-=0.45")
         .fromTo(el.querySelector(".hero-sub"),
           { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, "-=0.5")
         .fromTo(el.querySelector(".hero-ctas"),
@@ -101,7 +99,6 @@ export default function HeroSection({ hero }: { hero: HeroCms }) {
           <h1
             className="hero-h1"
             style={{
-              opacity: 0,
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2rem, 4vw, 3.5rem)",
               fontWeight: 800,

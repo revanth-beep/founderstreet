@@ -76,16 +76,14 @@ export default function ServicesSection({
           {services.map((svc) => {
             const Icon = svc.icon;
             return (
-              <Link
+              <div
                 key={svc.href}
-                href={svc.href}
                 className="svc-card"
                 style={{
                   display: "block",
                   background: "#FFFFFF",
                   padding: "2.25rem 2rem",
                   position: "relative",
-                  textDecoration: "none",
                   transition: "background 0.35s ease",
                   overflow: "hidden",
                 }}
@@ -172,7 +170,7 @@ export default function ServicesSection({
                   marginBottom: "0.625rem",
                   transition: "color 0.35s ease",
                 }}>
-                  {svc.name}
+                  <Link href={svc.href} className="card-link">{svc.name}</Link>
                 </h3>
 
                 {/* Desc */}
@@ -212,7 +210,7 @@ export default function ServicesSection({
                 }}>
                   Learn more <ArrowRight size={14} />
                 </span>
-              </Link>
+              </div>
             );
           })}
         </div>

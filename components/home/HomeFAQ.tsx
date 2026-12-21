@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqSchema } from "@/components/seo/JsonLd";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { HomeFaqCms } from "@/lib/site-content-defaults";
@@ -8,6 +9,8 @@ export default function HomeFAQ({ cms }: { cms: HomeFaqCms }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
+    <>
+    <FaqSchema items={cms.items.map((f) => ({ question: f.q, answer: f.a }))} />
     <section style={{ background: "#F7F7F5", paddingBlock: "clamp(4rem, 8vw, 6rem)" }}>
       <div className="container-custom" style={{ maxWidth: "54rem" }}>
         <div style={{ textAlign: "center", marginBottom: "3rem" }}>
@@ -91,5 +94,6 @@ export default function HomeFAQ({ cms }: { cms: HomeFaqCms }) {
         </div>
       </div>
     </section>
+    </>
   );
 }

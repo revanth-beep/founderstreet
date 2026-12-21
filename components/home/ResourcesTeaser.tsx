@@ -76,13 +76,11 @@ export default function ResourcesTeaser({ teaser, posts }: Props) {
           {cards.map((post, i) => {
             const colors = catColor[post.category] || catColor.Strategy;
             return (
-              <Link
+              <div
                 key={post.slug}
-                href={`/resources/${post.slug}`}
                 style={{
                   display: "block",
                   background: "#FFFFFF",
-                  textDecoration: "none",
                   transition: "background 0.3s ease",
                   position: "relative",
                   overflow: "hidden",
@@ -147,7 +145,7 @@ export default function ResourcesTeaser({ teaser, posts }: Props) {
                     marginBottom: "0.75rem",
                   }}
                 >
-                  {post.title}
+                  <Link href={`/resources/${post.slug}`} className="card-link">{post.title}</Link>
                 </h3>
 
                 <p
@@ -176,7 +174,7 @@ export default function ResourcesTeaser({ teaser, posts }: Props) {
                   Read article <ArrowRight size={13} />
                 </span>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

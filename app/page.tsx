@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import TestYourIdeaBlock from "@/components/home/TestYourIdeaBlock";
@@ -13,6 +15,12 @@ import { getSiteContent } from "@/lib/site-content";
 import { getAllPosts } from "@/lib/cms";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta(
+  "/",
+  "FounderStreet: One Stop for Startup Founders",
+  "Compliance, accounting, marketing, strategy and fundraising support for Indian startups, from Day Zero to Series A."
+);
 
 export default async function HomePage() {
   const [site, posts] = await Promise.all([getSiteContent(), getAllPosts("published")]);

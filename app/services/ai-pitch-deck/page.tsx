@@ -1,10 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import PitchDeckAnalyzerForm from "@/components/sections/PitchDeckAnalyzerForm";
 
-export const metadata: Metadata = {
-  title: "Free AI Pitch Deck Analyzer | FounderStreet",
-  description: "Upload your pitch deck and get an instant, investor-grade score out of 100. We check spelling, grammar, design, readability, and the 16-slide structure. Free, by FounderStreet.",
-};
+export const metadata: Metadata = pageMeta(
+  "/services/ai-pitch-deck",
+  "Free AI Pitch Deck Analyzer",
+  "Upload your pitch deck for an instant score out of 100 covering design, readability and the 16-slide structure. Free."
+);
 
 const perks = [
   "Scored out of 100 across five investor-grade criteria",

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,12 +17,12 @@ const VALUE_ICONS: Record<AboutValueIcon, LucideIcon> = {
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   const m = site.aboutPage.metadata;
-  return {
-    title: m.title || "About Us",
-    description:
-      m.description ||
-      "FounderStreet is the unseen engine behind India's next great startups. Learn about our mission, team, and values.",
-  };
+  return pageMeta(
+    "/about",
+    m.title || "About Us",
+    m.description ||
+      "FounderStreet is the unseen engine behind India's next great startups. Learn about our mission, team, and values."
+  );
 }
 
 export default async function AboutPage() {

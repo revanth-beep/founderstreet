@@ -127,13 +127,13 @@ export default function WhySection({ cms }: { cms: WhySectionCms }) {
                   }}>
                     <Icon size={18} color="#66BB3F" />
                   </div>
-                  <h3 style={{
+                  <p style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: "1rem", fontWeight: 700,
                     color: "#3d4246", marginBottom: "0.5rem"
                   }}>
                     {r.title}
-                  </h3>
+                  </p>
                   <p style={{
                     fontFamily: "'Inter', sans-serif",
                     fontSize: "0.8125rem", lineHeight: 1.65,

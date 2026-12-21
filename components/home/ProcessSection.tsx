@@ -95,13 +95,13 @@ export default function ProcessSection({ cms }: { cms: ProcessSectionCms }) {
                   </span>
                 </div>
 
-                <h3 style={{
+                <p style={{
                   fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: "1.25rem", fontWeight: 700,
                   color: "#3d4246",
                 }}>
                   {step.title}
-                </h3>
+                </p>
 
                 <p style={{
                   fontFamily: "'Inter', sans-serif",

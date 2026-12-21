@@ -1,12 +1,14 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | FounderStreet",
-  description: "FounderStreet's privacy policy.",
-};
+export const metadata: Metadata = pageMeta(
+  "/privacy",
+  "Privacy Policy",
+  "How FounderStreet collects, uses and protects the information you share with us."
+);
 
 function renderBody(text: string) {
   // Force the contact email to the current address regardless of stored content.

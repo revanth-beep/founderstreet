@@ -1,10 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import CoworkingForm from "@/components/sections/CoworkingForm";
 
-export const metadata: Metadata = {
-  title: "Co-working Spaces | FounderStreet",
-  description: "In collaboration with Stylework, FounderStreet clients get exclusive prices on co-working spaces. Share your requirement and our team will get in touch.",
-};
+export const metadata: Metadata = pageMeta(
+  "/services/coworking",
+  "Co-working Spaces",
+  "Exclusive co-working prices for FounderStreet clients, in collaboration with Stylework. Share your requirement with us."
+);
 
 export default function CoworkingPage() {
   return (

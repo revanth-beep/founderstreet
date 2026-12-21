@@ -1,3 +1,5 @@
+import { FaqSchema } from "@/components/seo/JsonLd";
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Code2, ArrowRight, ShoppingCart, Globe, Palette, Smartphone, MapPin, Newspaper, Megaphone } from "lucide-react";
@@ -12,7 +14,7 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
   const m = site.servicePages.webDevelopment.meta;
-  return { title: m.title, description: m.description };
+  return pageMeta("/services/web-development", m.title, m.description);
 }
 
 const SERVICE_ICON_MAP: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
@@ -135,6 +137,7 @@ export default async function WebDevPage() {
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <h2 style={h2}>Frequently Asked Questions</h2>
           </div>
+          <FaqSchema items={faq} />
           <Accordion items={faq} />
         </div>
       </section>

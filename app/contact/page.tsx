@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
@@ -9,10 +10,7 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteContent();
-  return {
-    title: site.contactPage.meta.title,
-    description: site.contactPage.meta.description,
-  };
+  return pageMeta("/contact", site.contactPage.meta.title, site.contactPage.meta.description);
 }
 
 const detailIcons: Record<string, React.ElementType> = {

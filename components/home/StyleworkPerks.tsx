@@ -37,13 +37,13 @@ function PerkBanner({ cms, icon: Icon, href }: { cms: Perk; icon: LucideIcon; hr
           }}>
             {cms.eyebrow}
           </p>
-          <h3 style={{
+          <p style={{
             fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: "clamp(1rem, 1.5vw, 1.1875rem)", fontWeight: 700,
             color: "#FFFFFF", marginBottom: "0.5rem", lineHeight: 1.3,
           }}>
             {cms.title}
-          </h3>
+          </p>
           <p style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: "0.8125rem", color: "rgba(255,255,255,0.55)",

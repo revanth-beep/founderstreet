@@ -744,7 +744,7 @@ export const defaultSiteContent: SiteContent = {
       { name: "CA Priya Arora", role: "Finance Consultant", background: "CA, B.Com Accounting & Finance", image: "/team/priya-arora.avif", department: "Consultants" },
       { name: "Revanth Rallabandi", role: "Product Management Consultant", background: "ISB", image: "/team/placeholder.svg", department: "Consultants" },
       { name: "Mohit S.", role: "Due Diligence Consultant", background: "Chartered Accountant", image: "/team/mohit-s.avif", department: "Consultants" },
-      { name: "Thiruvenkat R", role: "Marketing Consultant", background: "B.E (AI & ML), MBA (Pursuing)", image: "/team/thiruvenkat-r.avif", department: "Consultants" },
+      { name: "Thiruvenkat R", role: "Consultant", background: "B.E (AI & ML)", image: "/team/thiruvenkat-r.avif", department: "Consultants" },
       { name: "Chanpreet Singh Gujral", role: "Strategy Associate", background: "BMS, Delhi University", image: "/team/chanpreet-gujral.avif", department: "Associates" },
       { name: "Shruti Meharia", role: "FP&A Associate", background: "B.Com Hons. (SRCC), CA (Pursuing)", image: "/team/shruti-meharia.avif", department: "Associates" },
       { name: "Krupa Nagdeote", role: "Graphic Designer", background: "IPM, IIM Rohtak", image: "/team/krupa-nagdeote.avif", department: "Associates" },

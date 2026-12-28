@@ -14,7 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TeamPage() {
   const site = await getSiteContent();
-  const { hero, departments, members } = site.teamPage;
+  const { hero, departments } = site.teamPage;
+  // Display-time correction for one entry. The admin panel's saved text replaces the code
+  // defaults, so this is the only way to change it from code. Remove it once the entry is
+  // updated in Admin > Website content > Team page.
+  const members = site.teamPage.members.map((m) =>
+    /^thiru\s*venkat\b/i.test(m.name) ? { ...m, role: "Consultant", background: "B.E" } : m
+  );
 
   return (
     <>

@@ -150,13 +150,12 @@ a { text-decoration: none; color: inherit; }
    ============================================================ */
 .container-custom {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1680px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
-@media (min-width: 640px)  { .container-custom { padding-inline: 2rem; } }
-@media (min-width: 1024px) { .container-custom { padding-inline: 3rem; } }
-@media (min-width: 1280px) { .container-custom { padding-inline: 2.5rem; } }
+@media (min-width: 640px)  { .container-custom { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .container-custom { padding-inline: 2rem; } }
 
 .section-padding {
   padding-block: 5rem;
@@ -538,3 +537,20 @@ a { text-decoration: none; color: inherit; }
 .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .card-link:focus-visible { outline: none; }
 .card-link:focus-visible::after { outline: 2px solid #66BB3F; outline-offset: -2px; }
+
+/* Home hero: text on the left, "What are you looking for?" card on the right. */
+.hero-split { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) 400px; gap: 4rem; } }
+.lead-box {
+  padding: 0.875rem 0.75rem; min-height: 3.5rem; text-align: left; cursor: pointer;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
+  color: rgba(255,255,255,0.92); font-family: 'Inter', sans-serif; font-size: 0.8125rem; font-weight: 600; line-height: 1.3;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.lead-box:hover { background: rgba(102,187,63,0.22); border-color: #9FE670; transform: translateY(-2px); }
+.lead-box:focus-visible, .hero-split input:focus-visible { outline: 2px solid #9FE670; outline-offset: 2px; }
+
+/* Scroll reveal. Only added by JS to content below the fold, so the page still works without it. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal.reveal-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }

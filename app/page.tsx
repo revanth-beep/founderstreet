@@ -28,7 +28,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection hero={site.home.hero} />
+      <HeroSection hero={site.home.hero} services={site.home.serviceCards.map((c) => c.name)} />
       <ServicesSection header={site.home.services} serviceCards={site.home.serviceCards} />
       <TestYourIdeaBlock cms={site.home.healthCheckBlock} />
       <WhySection cms={site.home.why} />

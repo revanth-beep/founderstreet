@@ -19,7 +19,7 @@ export default async function TeamPage() {
   // defaults, so this is the only way to change it from code. Remove it once the entry is
   // updated in Admin > Website content > Team page.
   const members = site.teamPage.members.map((m) =>
-    /^thiru\s*venkat\b/i.test(m.name) ? { ...m, role: "Consultant", background: "B.E" } : m
+    /^thiru\s*venkat\b/i.test(m.name) ? { ...m, role: "Consultant - Marketing", background: "B.E" } : m
   );
 
   return (

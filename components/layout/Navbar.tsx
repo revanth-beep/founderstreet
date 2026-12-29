@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowRight, FlaskConical, Building2, Calculator, Megaphone, Code2, TrendingUp, Phone, MessageCircle, MapPin, Lightbulb, Rocket, BarChart3, Users, ShieldCheck, Zap, Target, BookOpen, Presentation } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, FlaskConical, Building2, Calculator, Megaphone, Code2, TrendingUp, Phone, MapPin, Lightbulb, Rocket, BarChart3, Users, ShieldCheck, Zap, Target, BookOpen, Presentation } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import type { SiteContent } from "@/lib/site-content-defaults";
 
 const NAV_ICON_MAP: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
@@ -281,7 +282,7 @@ function NavbarContent({ solid, nav }: NavbarContentProps) {
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = solid ? "#DEF3D4" : "rgba(102,187,63,0.25)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = solid ? "#E9F6E4" : "rgba(102,187,63,0.15)"; }}
             >
-              <MessageCircle size={13} />
+              <WhatsAppIcon size={14} />
               WhatsApp
             </a>
             <Link
@@ -435,7 +436,7 @@ function NavbarContent({ solid, nav }: NavbarContentProps) {
               }}
               onClick={() => setMobileOpen(false)}
             >
-              <MessageCircle size={16} />
+              <WhatsAppIcon size={17} />
               Chat on WhatsApp
             </a>
             <a

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import ScrollReveal from "@/components/layout/ScrollReveal";
 
 /** Hides the public navbar and footer on admin pages without making every page dynamic. */
 export default function ChromeShell({
@@ -15,6 +16,7 @@ export default function ChromeShell({
   if (usePathname().startsWith("/admin")) return <>{children}</>;
   return (
     <>
+      <ScrollReveal />
       {header}
       <main>{children}</main>
       {footer}

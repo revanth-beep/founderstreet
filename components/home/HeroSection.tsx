@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Play, ChevronDown } from "lucide-react";
 import type { HeroCms } from "@/lib/site-content-defaults";
+import LeadPicker from "@/components/home/LeadPicker";
 
-export default function HeroSection({ hero }: { hero: HeroCms }) {
+export default function HeroSection({ hero, services = [] }: { hero: HeroCms; services?: string[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,6 +77,7 @@ export default function HeroSection({ hero }: { hero: HeroCms }) {
 
       {/* Main content */}
       <div ref={wrapRef} className="container-custom relative z-10" style={{ paddingTop: "9rem", paddingBottom: "6rem" }}>
+        <div className="hero-split">
         <div style={{ maxWidth: "820px" }}>
 
           {/* Eyebrow */}
@@ -216,6 +218,8 @@ export default function HeroSection({ hero }: { hero: HeroCms }) {
               ))}
             </div>
           </div>
+        </div>
+        <LeadPicker services={services} />
         </div>
       </div>
 

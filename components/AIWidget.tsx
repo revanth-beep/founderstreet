@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { MessageSquare, X, Send, Loader2, Bot, Minimize2, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
@@ -483,7 +484,7 @@ export default function AIWidget({ whatsappUrl = "https://wa.me/919876543210" }:
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              width: "48px", height: "48px", borderRadius: "50%",
+              width: "52px", height: "52px", borderRadius: "50%",
               background: "#25D366", color: "#FFFFFF", border: "none",
               cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
               boxShadow: "0 0 30px rgba(37,211,102,0.35), 0 6px 20px rgba(0,0,0,0.2)",
@@ -494,7 +495,7 @@ export default function AIWidget({ whatsappUrl = "https://wa.me/919876543210" }:
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.1)"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1)"; }}
           >
-            <MessageCircle size={20} />
+            <WhatsAppIcon size={26} />
           </a>
           {/* AI chat button */}
           <button

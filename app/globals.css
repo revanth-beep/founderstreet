@@ -539,8 +539,8 @@ a { text-decoration: none; color: inherit; }
 .card-link:focus-visible::after { outline: 2px solid #66BB3F; outline-offset: -2px; }
 
 /* Home hero: text on the left, "What are you looking for?" card on the right. */
-.hero-split { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) clamp(440px, 31vw, 620px); gap: 3rem; padding-right: clamp(1.5rem, 5vw, 6rem); } }
+.home-hero-grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 1024px) { .home-hero-grid { grid-template-columns: minmax(0, 1fr) clamp(440px, 31vw, 620px); gap: 3rem; padding-right: clamp(1.5rem, 5vw, 6rem); } }
 .lead-box {
   padding: 0.875rem 0.75rem; min-height: 3.5rem; text-align: left; cursor: pointer;
   background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
@@ -548,7 +548,7 @@ a { text-decoration: none; color: inherit; }
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .lead-box:hover { background: rgba(102,187,63,0.22); border-color: #9FE670; transform: translateY(-2px); }
-.lead-box:focus-visible, .hero-split input:focus-visible { outline: 2px solid #9FE670; outline-offset: 2px; }
+.lead-box:focus-visible, .home-hero-grid input:focus-visible { outline: 2px solid #9FE670; outline-offset: 2px; }
 
 /* Scroll reveal. Only added by JS to content below the fold, so the page still works without it. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }

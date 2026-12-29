@@ -77,7 +77,7 @@ export default function HeroSection({ hero, services = [] }: { hero: HeroCms; se
 
       {/* Main content */}
       <div ref={wrapRef} className="container-custom relative z-10" style={{ paddingTop: "9rem", paddingBottom: "6rem" }}>
-        <div className="hero-split">
+        <div className="home-hero-grid">
         <div style={{ maxWidth: "820px" }}>
 
           {/* Eyebrow */}

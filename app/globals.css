@@ -540,7 +540,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Home hero: text on the left, "What are you looking for?" card on the right. */
 .hero-split { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) 400px; gap: 4rem; } .hero-split { padding-right: clamp(2rem, 9vw, 11rem); } }
+@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr) clamp(440px, 31vw, 620px); gap: 3rem; padding-right: clamp(1.5rem, 5vw, 6rem); } }
 .lead-box {
   padding: 0.875rem 0.75rem; min-height: 3.5rem; text-align: left; cursor: pointer;
   background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;

@@ -76,7 +76,7 @@ export default function CallbackModal() {
         ) : (
           <form onSubmit={submit}>
             <h3 id="iv-modal-title">Get A Call Back!</h3>
-            <p className="iv-muted">Fill out this form with your details and we will get back to you.</p>
+            <p className="iv-muted">Fill out this form with your details and our team will call you to discuss your plans.</p>
             <label htmlFor="iv-name">Full Name*</label>
             <input ref={first} id="iv-name" name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" />
             <label htmlFor="iv-email">Email*</label>

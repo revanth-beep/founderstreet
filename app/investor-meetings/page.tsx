@@ -70,7 +70,7 @@ const content = {
       { label: "Resources", href: "/resources" },
       { label: "Contact", href: "/contact" },
     ],
-    email: "hello@northvilleconsultinggroup.com",
+    email: "hello@founderstreet.in",
     phones: [
       { label: "+91 97176 86404", href: "tel:+919717686404" },
       { label: "+91 76785 58902", href: "tel:+917678558902" },
@@ -99,14 +99,17 @@ function Logo() {
   );
 }
 
-function Logos({ id, title, items, cols }: { id: string; title: string; items: string[]; cols: number }) {
+function Logos({ id, title, items, cols, prefix }: { id: string; title: string; items: string[]; cols: number; prefix: string }) {
   return (
     <section className="nv-section" id={id}>
       <h2 className="nv-h2">{title}</h2>
       <ul className="nv-logos" data-cols={cols}>
         {items.map((name, i) => (
           <li key={i}>
-            <div className="nv-logo-tile">{name}</div>
+            <div className="nv-logo-tile">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/logos/partners/${prefix}-${i + 1}.png`} alt={name || "Partner logo"} loading="lazy" />
+            </div>
           </li>
         ))}
       </ul>
@@ -169,9 +172,9 @@ export default function InvestorMeetingsPage() {
           </dl>
         </section>
 
-        <Logos id="startup-portfolio" title="Startup Portfolio" items={c.portfolio} cols={4} />
-        <Logos id="equity-partners" title="Equity Partners" items={c.equity} cols={5} />
-        <Logos id="debt-partners" title="Debt Partners" items={c.debt} cols={5} />
+        <Logos id="startup-portfolio" title="Startup Portfolio" items={c.portfolio} cols={4} prefix="startup" />
+        <Logos id="equity-partners" title="Equity Partners" items={c.equity} cols={5} prefix="equity" />
+        <Logos id="debt-partners" title="Debt Partners" items={c.debt} cols={5} prefix="debt" />
 
         <section className="nv-section" id="services">
           <h2 className="nv-h2">Our Services</h2>
@@ -257,7 +260,7 @@ export default function InvestorMeetingsPage() {
         </div>
         <div className="nv-footer-bar">
           <div className="nv-wrap">
-            <p>© {new Date().getFullYear()} FounderStreet · Northville Consulting Group. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} FounderStreet. All rights reserved.</p>
             <div>
               {c.footer.legal.map((l) => (
                 <Link key={l.label} href={l.href}>{l.label}</Link>

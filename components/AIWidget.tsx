@@ -481,6 +481,7 @@ export default function AIWidget({ whatsappUrl = "https://wa.me/919876543210" }:
           {/* WhatsApp button */}
           <a
             href={whatsappUrl}
+            className="wa-float"
             target="_blank"
             rel="noopener noreferrer"
             style={{

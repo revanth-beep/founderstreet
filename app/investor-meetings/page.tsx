@@ -5,6 +5,7 @@ import CallbackModal, { CallbackButton } from "@/components/investor/CallbackMod
 import MobileMenu from "@/components/investor/MobileMenu";
 import { WhatsAppIcon, LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import "./investor.css";
+import InvestorMotion from "@/components/investor/InvestorMotion";
 
 // Draft page: kept out of search results and the sitemap until it is finished.
 export const metadata: Metadata = {
@@ -103,16 +104,18 @@ function Logos({ id, title, items, cols, prefix }: { id: string; title: string; 
   return (
     <section className="nv-section" id={id}>
       <h2 className="nv-h2">{title}</h2>
-      <ul className="nv-logos" data-cols={cols}>
-        {items.map((name, i) => (
-          <li key={i}>
-            <div className="nv-logo-tile">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/logos/partners/${prefix}-${i + 1}.png`} alt={name || "Partner logo"} loading="lazy" />
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="nv-marquee">
+        <ul className="nv-track">
+          {[0, 1].map((copy) => items.map((name, i) => (
+            <li key={copy + "-" + i} aria-hidden={copy === 1}>
+              <div className="nv-logo-tile">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/logos/partners/${prefix}-${i + 1}.png`} alt={copy === 1 ? "" : name || "Partner logo"} loading="lazy" />
+              </div>
+            </li>
+          )))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -130,7 +133,7 @@ export default function InvestorMeetingsPage() {
             ))}
           </nav>
           <div className="nv-header-right">
-            <a href={c.phoneHref} className="nv-phone">{c.phone}</a>
+            
             <span className="nv-desktop">
               <CallbackButton className="nv-btn">Get a Callback</CallbackButton>
             </span>
@@ -139,6 +142,7 @@ export default function InvestorMeetingsPage() {
         </div>
       </header>
 
+      <InvestorMotion />
       <main id="main">
         <section className="nv-mesh">
           <div className="nv-wrap nv-hero">

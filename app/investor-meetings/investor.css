@@ -167,3 +167,48 @@
 .nv-wa { animation: nv-float 3s ease-in-out infinite; }
 @keyframes nv-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @media (prefers-reduced-motion: reduce) { .nv-wa { animation: none; } }
+
+/* Logo marquee: moves right to left, slowly */
+.nv-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.nv-track { display: flex; width: max-content; gap: 0.5rem; padding-right: 0.5rem; animation: nv-marquee 45s linear infinite; }
+.nv-track li { flex: 0 0 11rem; }
+.nv-marquee:hover .nv-track { animation-play-state: paused; }
+@keyframes nv-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .nv-marquee { overflow-x: auto; } .nv-track { animation: none; } }
+
+/* Scroll reveal */
+.nv .iv-rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nv .iv-rv.iv-in { opacity: 1; transform: none; }
+/* Hero entrance and ambient motion */
+@keyframes nv-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes nv-drift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes nv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.nv .nv-hero h1 { animation: nv-up 0.8s 0.1s both; }
+.nv .nv-hero-sub { animation: nv-up 0.8s 0.3s both; }
+.nv .nv-hero .nv-btn { animation: nv-up 0.8s 0.5s both; }
+.nv .nv-hero-img { animation: nv-up 0.9s 0.3s both, nv-bob 6s 1.2s ease-in-out infinite; }
+.nv .nv-mesh { background-size: 200% 200%; animation: nv-drift 14s ease-in-out infinite; }
+/* Hover effects */
+.nv .nv-btn { transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s; }
+.nv .nv-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(102, 187, 63, 0.4); }
+.nv .nv-btn:active { transform: translateY(0); }
+.nv .nv-nav a, .nv .nv-link { position: relative; }
+.nv .nv-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--royal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.nv .nv-nav a:hover::after { transform: scaleX(1); }
+.nv .nv-stats > * { transition: transform 0.3s; }
+.nv .nv-stats > *:hover { transform: translateY(-6px) scale(1.06); }
+.nv .nv-logo-tile { transition: border-color 0.25s, box-shadow 0.3s, transform 0.3s; }
+.nv .nv-logo-tile:hover { box-shadow: 0 12px 28px rgba(15, 28, 20, 0.14); transform: translateY(-5px) scale(1.04); }
+.nv .nv-logo-tile img { transition: transform 0.4s; }
+.nv .nv-logo-tile:hover img { transform: scale(1.08); }
+.nv .nv-services > * { transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s; }
+.nv .nv-services > *:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(15, 28, 20, 0.12); }
+.nv .nv-svc-icon { transition: transform 0.4s, background-color 0.3s; }
+.nv .nv-services > *:hover .nv-svc-icon { transform: rotate(-8deg) scale(1.15); }
+.nv .nv-faq details { transition: background-color 0.25s, padding 0.25s; }
+.nv .nv-faq details:hover { background: var(--mist); }
+.nv .nv-social-icon, .nv .nv-iconbtn { transition: transform 0.25s, color 0.25s; }
+.nv .nv-social-icon:hover { transform: translateY(-4px) scale(1.2); color: var(--sky); }
+.nv .nv-f-col a { transition: color 0.2s, padding-left 0.25s; }
+.nv .nv-f-col a:hover { color: var(--sky); padding-left: 6px; }
+@media (prefers-reduced-motion: reduce) { .nv .nv-hero h1, .nv .nv-hero-sub, .nv .nv-hero .nv-btn, .nv .nv-hero-img, .nv .nv-mesh { animation: none; } }

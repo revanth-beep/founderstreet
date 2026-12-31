@@ -72,7 +72,7 @@ const content = {
       { label: "Resources", href: "/resources" },
       { label: "Contact", href: "/contact" },
     ],
-    email: "hello@founderstreet.in",
+    email: "hi@founderstreet.in",
     phones: [
       { label: "+91 97176 86404", href: "tel:+919717686404" },
       { label: "+91 76785 58902", href: "tel:+917678558902" },

@@ -5,6 +5,7 @@ import CallbackModal, { CallbackButton } from "@/components/investor/CallbackMod
 import MobileMenu from "@/components/investor/MobileMenu";
 import { WhatsAppIcon, LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import "./investor.css";
+import { TrendingUp, Gift, Landmark, Presentation, FileText, BadgeCheck, HandCoins } from "lucide-react";
 import InvestorMotion from "@/components/investor/InvestorMotion";
 
 // Draft page: kept out of search results and the sitemap until it is finished.
@@ -100,6 +101,16 @@ function Logo() {
   );
 }
 
+const SERVICE_ICONS: Record<string, typeof TrendingUp> = {
+  "Equity Funding": TrendingUp,
+  "Grant Funding": Gift,
+  "Debt Funding": Landmark,
+  "Pitch Deck": Presentation,
+  "Business Plan": FileText,
+  "Startup Registrations & Certificates": BadgeCheck,
+  "Angel Funding": HandCoins,
+};
+
 function Logos({ id, title, items, cols, prefix }: { id: string; title: string; items: string[]; cols: number; prefix: string }) {
   return (
     <section className="nv-section" id={id}>
@@ -185,7 +196,7 @@ export default function InvestorMeetingsPage() {
           <ul className="nv-services">
             {c.services.map((s) => (
               <li key={s.title}>
-                <span className="nv-svc-icon" aria-hidden="true" />
+                <span className="nv-svc-icon" aria-hidden="true">{(() => { const I = SERVICE_ICONS[s.title] ?? TrendingUp; return <I size={26} strokeWidth={1.8} />; })()}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </li>

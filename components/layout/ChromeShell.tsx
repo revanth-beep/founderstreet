@@ -13,7 +13,9 @@ export default function ChromeShell({
   footer: React.ReactNode;
   children: React.ReactNode;
 }) {
-  if (usePathname().startsWith("/admin")) return <>{children}</>;
+  // Admin and stand-alone landing pages bring their own header and footer.
+  const path = usePathname();
+  if (path.startsWith("/admin") || path.startsWith("/investor-meetings")) return <>{children}</>;
   return (
     <>
       <ScrollReveal />
